@@ -1,0 +1,8 @@
+{
+  "testAccounts": [
+    {
+      "login": "testuser1",
+      "password": "password123"
+    }
+  ]
+}
