@@ -11,4 +11,6 @@ public interface PlantRepository {
     void updatePlant(Plant plant);
     void deletePlant(String plantId);
     void clearAllData();
+
+    List<Plant> searchPlants(String query);
 }

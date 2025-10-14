@@ -17,6 +17,7 @@ import java.util.List;
 import ru.mirea.kotovsv.data.repository.AccountRepositoryImpl;
 import ru.mirea.kotovsv.data.repository.PlantRepositoryImpl;
 import ru.mirea.kotovsv.data.repository.PlantsCollectionRepositoryImpl;
+
 import ru.mirea.kotovsv.domain.domain.model.PlantCard;
 import ru.mirea.kotovsv.domain.domain.repository.AccountRepository;
 import ru.mirea.kotovsv.domain.domain.repository.PlantRepository;
@@ -36,12 +37,10 @@ public class MainActivity extends AppCompatActivity {
     private AccountRepository accountRepository;
 
     // Plants
-
     private PlantRepository plantRepository;
     private PlantsCollectionRepository collectionRepository;
     private SavePlantToCollectionUseCase savePlantUseCase;
     private GetInfoOnCollectionItemUseCase getPlantInfoUseCase;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,6 +53,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Initialize Account repositories and use cases
         accountRepository = new AccountRepositoryImpl(this);
         signUpUseCase = new SignUpUseCase(accountRepository);
         signInUseCase = new SignInUseCase(accountRepository);
@@ -73,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        // Initialize Plant repositories and use cases
         plantRepository = new PlantRepositoryImpl(this);
         collectionRepository = new PlantsCollectionRepositoryImpl(this);
 
@@ -88,6 +89,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // ... остальные методы остаются без изменений ...
     private void runAllLoginTests() {
         Log.d("Test", "=== STARTING ACCOUNT TESTS ===");
 
@@ -210,20 +212,44 @@ public class MainActivity extends AppCompatActivity {
         plantRepository.clearAllData();
         collectionRepository.clearAllData();
 
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         String testUser = "user1";
 
         // Test saving plants to collection
         int saveResult1 = savePlantUseCase.execute(testUser, "1");
         Log.d("PlantTest", "Save Rose: " + getSaveResultMessage(saveResult1));
 
+        try {
+            Thread.sleep(50);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         int saveResult2 = savePlantUseCase.execute(testUser, "2");
         Log.d("PlantTest", "Save Tulip: " + getSaveResultMessage(saveResult2));
 
         // Try to save duplicate
+        try {
+            Thread.sleep(50);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         int saveResult3 = savePlantUseCase.execute(testUser, "1");
         Log.d("PlantTest", "Save Rose again: " + getSaveResultMessage(saveResult3));
 
         // Test getting plant info from collection
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         PlantCard roseCard = getPlantInfoUseCase.execute(testUser, "1");
         if (roseCard != null) {
             Log.d("PlantTest", "Rose info: " + roseCard.getPlant().getName() +
@@ -243,6 +269,7 @@ public class MainActivity extends AppCompatActivity {
 
         Log.d("Test", "=== PLANTS TESTS COMPLETED ===");
     }
+
     private String getSaveResultMessage(int result) {
         switch (result) {
             case 1: return "Success";
