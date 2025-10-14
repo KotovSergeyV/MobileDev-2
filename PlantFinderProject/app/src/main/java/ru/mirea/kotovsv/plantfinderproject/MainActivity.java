@@ -1,5 +1,6 @@
 package ru.mirea.kotovsv.plantfinderproject;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -13,18 +14,18 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.util.List;
 
-import ru.mirea.kotovsv.plantfinderproject.data.repository.AccountRepositoryImpl;
-import ru.mirea.kotovsv.plantfinderproject.data.repository.PlantRepositoryImpl;
-import ru.mirea.kotovsv.plantfinderproject.data.repository.PlantsCollectionRepositoryImpl;
-import ru.mirea.kotovsv.plantfinderproject.domain.model.PlantCard;
-import ru.mirea.kotovsv.plantfinderproject.domain.repository.AccountRepository;
-import ru.mirea.kotovsv.plantfinderproject.domain.repository.PlantRepository;
-import ru.mirea.kotovsv.plantfinderproject.domain.repository.PlantsCollectionRepository;
-import ru.mirea.kotovsv.plantfinderproject.domain.usecase.ChangeAccountInfoUseCase;
-import ru.mirea.kotovsv.plantfinderproject.domain.usecase.GetInfoOnCollectionItemUseCase;
-import ru.mirea.kotovsv.plantfinderproject.domain.usecase.SavePlantToCollectionUseCase;
-import ru.mirea.kotovsv.plantfinderproject.domain.usecase.SignInUseCase;
-import ru.mirea.kotovsv.plantfinderproject.domain.usecase.SignUpUseCase;
+import ru.mirea.kotovsv.data.repository.AccountRepositoryImpl;
+import ru.mirea.kotovsv.data.repository.PlantRepositoryImpl;
+import ru.mirea.kotovsv.data.repository.PlantsCollectionRepositoryImpl;
+import ru.mirea.kotovsv.domain.domain.model.PlantCard;
+import ru.mirea.kotovsv.domain.domain.repository.AccountRepository;
+import ru.mirea.kotovsv.domain.domain.repository.PlantRepository;
+import ru.mirea.kotovsv.domain.domain.repository.PlantsCollectionRepository;
+import ru.mirea.kotovsv.domain.domain.usecase.ChangeAccountInfoUseCase;
+import ru.mirea.kotovsv.domain.domain.usecase.GetInfoOnCollectionItemUseCase;
+import ru.mirea.kotovsv.domain.domain.usecase.SavePlantToCollectionUseCase;
+import ru.mirea.kotovsv.domain.domain.usecase.SignInUseCase;
+import ru.mirea.kotovsv.domain.domain.usecase.SignUpUseCase;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -66,7 +67,11 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-
+        Button authTestBtn = findViewById(R.id.auth_test_btn);
+        authTestBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, AuthActivity.class);
+            startActivity(intent);
+        });
 
         plantRepository = new PlantRepositoryImpl(this);
         collectionRepository = new PlantsCollectionRepositoryImpl(this);

@@ -21,3 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "PlantFinderProject"
 include(":app")
+include(":data")
+include(":domain")
